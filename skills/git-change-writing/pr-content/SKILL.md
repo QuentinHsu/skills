@@ -1,6 +1,6 @@
 ---
 name: pr-content
-description: "Generate a GitHub pull request title and description from the current branch's diff against its base. Use when the user is preparing to open a PR or wants PR text, e.g. '生成 PR 内容', '写 PR 描述', 'write PR description', 'draft pull request'."
+description: "Generate a GitHub pull request title and description from the current branch's diff against its base, or submit the work end to end (new branch, commit, push, PR) when asked to open a PR. Use when the user is preparing to open a PR or wants PR text, e.g. '生成 PR 内容', '写 PR 描述', '提PR', 'write PR description', 'open a PR'."
 metadata:
   author: QuentinHsu
   version: "2026.11.29"
@@ -11,6 +11,13 @@ metadata:
 Generate ready-to-paste Pull Request content (Title + Description) based on branch changes.
 
 Title and Description are output as separate copy-ready blocks because GitHub has two different input fields.
+
+## Modes
+
+- **Draft mode** (default): output PR Title and Description only; run no write commands.
+- **Submit mode**: when the request explicitly asks to open or submit a PR (e.g. '提PR', 'open a PR'), run the full flow in [_shared/pr-submission.md](./_shared/pr-submission.md): new branch when on `main`/`master`, commit, push, then create the PR against the target repo using its PR template. That explicit request authorizes these steps.
+
+The steps below produce the PR content in both modes. In submit mode they run after the branch and commit steps, and the content is submitted as a single language per the submission flow.
 
 ## Context Reuse (Step 0)
 
