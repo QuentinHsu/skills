@@ -88,7 +88,7 @@ PR Title uses the same header shape as Commit Message: `type(scope): subject`.
 
 Use the same inferred type and scope as the commit header unless the PR genuinely spans a broader meaningful area. Keep `type(scope)` in English for both Chinese and English titles.
 
-Type-driven sections with fixed headings (see [_shared/pr-heading-map.md](./_shared/pr-heading-map.md)).
+Use the repository PR template when one exists (see [_shared/pr-template-detection.md](./_shared/pr-template-detection.md)); otherwise type-driven sections with fixed headings (see [_shared/pr-heading-map.md](./_shared/pr-heading-map.md)).
 
 **Why fixed headings:** Consistent headings help teams quickly scan PRs and automated tools parse descriptions reliably.
 
@@ -336,7 +336,7 @@ English
 Quick verification:
 - All sections generated from one shared `DIFF_CONTEXT` (no repeated full-diff reads)
 - Branch prefix, commit header, and PR title header are semantically aligned with `intent`
-- PR description headings follow the type-specific map (see _shared/pr-heading-map.md)
+- PR description headings follow the repository PR template when one exists, otherwise the type-specific map (see _shared/pr-heading-map.md)
 - In bilingual mode, each non-branch section uses independent code blocks for each language
 - Statements are factual and grounded in `DIFF_CONTEXT` only
 

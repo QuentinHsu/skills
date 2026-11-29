@@ -3,7 +3,7 @@ name: pr-content
 description: "Generate a GitHub pull request title and description from the current branch's diff against its base. Use when the user is preparing to open a PR or wants PR text, e.g. '生成 PR 内容', '写 PR 描述', 'write PR description', 'draft pull request'."
 metadata:
   author: QuentinHsu
-  version: "2026.11.19"
+  version: "2026.11.29"
 ---
 
 # PR Content
@@ -46,7 +46,9 @@ Title rules:
 
 ## Generate Description by Type (Step 4)
 
-See [_shared/pr-heading-map.md](./_shared/pr-heading-map.md) for the complete heading map.
+**Repository PR template takes priority.** First look for a PR template following [_shared/pr-template-detection.md](./_shared/pr-template-detection.md). If one is found, fill it in as described there and skip the fixed heading map below. If none is found, fall back to the fixed heading map.
+
+See [_shared/pr-heading-map.md](./_shared/pr-heading-map.md) for the complete heading map (used only when no PR template exists).
 
 **Why fixed headings matter:**
 - Consistent headings help teams quickly scan PRs and find relevant sections
@@ -93,7 +95,7 @@ If user explicitly requests single language, output only that language.
 Quick verification:
 - Type is clear and matches the actual changes
 - PR Title follows `type(scope): subject` and uses a meaningful scope when one is clear
-- Headings follow the type-specific map (see _shared/pr-heading-map.md)
+- Headings follow the repository PR template when one exists, otherwise the type-specific map (see _shared/pr-heading-map.md)
 - In bilingual mode, each language has its own code blocks
 - All claims are grounded in the actual diff
 

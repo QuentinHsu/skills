@@ -2,6 +2,8 @@
 
 Fixed heading map for PR descriptions.
 
+Applies only when no repository PR template is found. If a template exists, follow [pr-template-detection.md](./pr-template-detection.md) instead.
+
 ## Hard Rules
 
 - **Must** use exact heading text below; no synonym replacement
