@@ -17,11 +17,13 @@ Run before any side effect; stop and report if a check fails.
 1. `git status --porcelain` and `git branch --show-current`
 2. `gh auth status` — if `gh` is missing or not authenticated, stop, tell the user, and output the draft text instead
 3. Resolve the **target repo** and **base branch**:
+   - **Default target is the upstream repo**, never the user's own fork, unless the user names another target
    - `upstream` remote exists → target repo is `upstream`, push remote is `origin` (fork workflow), PR head is `<fork-owner>:<branch>`
+   - no `upstream` remote, but `origin` is a fork (`gh repo view --json isFork,parent`) → target repo is the parent; add it as a `upstream` remote if missing, push remote is `origin`
    - otherwise → target repo and push remote are both `origin`
    - base branch: user-specified, else the target repo's default branch (`gh repo view <target> --json defaultBranchRef`), else `main`, else `master`
    - several remotes and none is clearly the target → ask the user
-4. `git fetch <target-remote> <base>` so the diff baseline is current
+4. Read the target repo's contribution rules (see Step 4); `git fetch <target-remote> <base>` so the diff baseline is current
 5. Detect existing work to submit:
    - nothing staged, unstaged, untracked, and no local commits ahead of `<target-remote>/<base>` → stop: nothing to submit
 6. Existing PR check: `gh pr list --repo <target> --head <branch> --state open` — if an open PR exists for the current feature branch, do not create another; push new commits if any, then report the PR URL
@@ -57,7 +59,9 @@ Skip when the working tree is clean and all work is already committed.
 Follow the normal `pr-content` steps (diff against `<target-remote>/<base>...HEAD`, type, title, description) with these rules:
 
 - Detect and use the target repo's PR template first (see [pr-template-detection.md](./pr-template-detection.md)); this is the "upstream PR requirements" step. Read it from the target repo, not just the fork: local file first, then `git show <target-remote>/<base>:<path>`, then `gh api repos/<target>/contents/<path>?ref=<base>`
-- Also check for contribution requirements that affect the PR (e.g. `CONTRIBUTING.md` title or linking rules); apply those that concern the PR title or body, ignore the rest
+- Also read the target repo's contribution rules (`CONTRIBUTING.md`, `.github/CONTRIBUTING.md`, `docs/CONTRIBUTING.md`, plus commitlint/PR-title check configs when present) and **follow them over this skill's defaults**: PR title format, branch naming, commit message format, DCO sign-off (`git commit -s`), required issue linking, draft/CLA expectations
+- Rules that apply before the PR exists (branch name, commit format, sign-off) must be applied in Steps 1–2, so read these rules during Preflight
+- Where the rules are ambiguous or conflict with each other, ask the user instead of guessing
 - Submit a **single** language: the user's explicit choice, else the template's language, else English. Do not submit bilingual text as one PR
 - Ground every statement in the diff and commits
 
