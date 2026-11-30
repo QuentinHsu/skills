@@ -17,6 +17,9 @@ Use the first match; read-only, never create or modify template files.
    - if several match equally, ask the user which to use
 3. If the PR targets an `upstream` remote (e.g. a fork), and nothing is found locally, read from the upstream base branch:
    `git show upstream/<base>:<path>` for the paths above
+4. If the target repo has no template, check the owner's community health repo: `<owner>/.github`, where `<owner>` is the owner of the target repo (the upstream owner in a fork workflow). Read-only, via `gh api repos/<owner>/.github/contents/<path>` (default branch), using the same paths and order as step 1 (root-level, `.github/`, `docs/`), then the `PULL_REQUEST_TEMPLATE/` directory as in step 2
+   - if the `.github` repo does not exist or is not accessible, treat it as not found and continue; do not error out
+   - a template found here applies as the repository PR template and follows the Filling Rules below
 
 If nothing is found, fall back to [pr-heading-map.md](./pr-heading-map.md).
 

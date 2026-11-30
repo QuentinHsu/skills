@@ -58,7 +58,7 @@ Skip when the working tree is clean and all work is already committed.
 
 Follow the normal `pr-content` steps (diff against `<target-remote>/<base>...HEAD`, type, title, description) with these rules:
 
-- Detect and use the target repo's PR template first (see [pr-template-detection.md](./pr-template-detection.md)); this is the "upstream PR requirements" step. Read it from the target repo, not just the fork: local file first, then `git show <target-remote>/<base>:<path>`, then `gh api repos/<target>/contents/<path>?ref=<base>`
+- Detect and use the target repo's PR template first (see [pr-template-detection.md](./pr-template-detection.md)); this is the "upstream PR requirements" step. Read it from the target repo, not just the fork: local file first, then `git show <target-remote>/<base>:<path>`, then `gh api repos/<target>/contents/<path>?ref=<base>`, and finally the target owner's `<owner>/.github` repo when the target repo has no template
 - Also read the target repo's contribution rules (`CONTRIBUTING.md`, `.github/CONTRIBUTING.md`, `docs/CONTRIBUTING.md`, plus commitlint/PR-title check configs when present) and **follow them over this skill's defaults**: PR title format, branch naming, commit message format, DCO sign-off (`git commit -s`), required issue linking, draft/CLA expectations
 - Rules that apply before the PR exists (branch name, commit format, sign-off) must be applied in Steps 1–2, so read these rules during Preflight
 - Where the rules are ambiguous or conflict with each other, ask the user instead of guessing
