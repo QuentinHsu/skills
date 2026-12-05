@@ -53,7 +53,15 @@ Title rules:
 
 ## Generate Description by Type (Step 4)
 
-**Repository PR template takes priority.** First look for a PR template following [_shared/pr-template-detection.md](./_shared/pr-template-detection.md). If one is found, fill it in as described there and skip the fixed heading map below. If none is found, fall back to the fixed heading map.
+**Repository PR template takes priority.** Look for one before using the fixed heading map, in this order:
+
+1. This working tree, trying both spellings of every path: `.github/pull_request_template.md`, `.github/PULL_REQUEST_TEMPLATE.md`, `docs/...`, then the root-level files.
+2. The target base branch: `git show <target-remote>/<base>:<path>` for the same paths.
+3. The target owner's community health repo `<owner>/.github`: list its root, `.github/`, and `docs/` directories with `gh api repos/<owner>/.github/contents/<dir>` and read any `PULL_REQUEST_TEMPLATE.md` they contain.
+
+Filenames are case-sensitive, and templates are commonly named `PULL_REQUEST_TEMPLATE.md`. Never conclude "no template" from one guessed path: list the directory or try both spellings. State which source the template came from in the result. Follow [_shared/pr-template-detection.md](./_shared/pr-template-detection.md) for the full rules and commands.
+
+If one is found, fill it in as described there and skip the fixed heading map below. If none is found, fall back to the fixed heading map.
 
 See [_shared/pr-heading-map.md](./_shared/pr-heading-map.md) for the complete heading map (used only when no PR template exists).
 
@@ -103,6 +111,7 @@ Quick verification:
 - Type is clear and matches the actual changes
 - PR Title follows `type(scope): subject` and uses a meaningful scope when one is clear
 - Headings follow the repository PR template when one exists, otherwise the type-specific map (see _shared/pr-heading-map.md)
+- PR template lookup checked the working tree, the target base branch, and the target owner's `<owner>/.github` community health repo, and the source of the template was stated
 - In bilingual mode, each language has its own code blocks
 - All claims are grounded in the actual diff
 
