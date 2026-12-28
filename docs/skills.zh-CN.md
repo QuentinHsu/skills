@@ -22,6 +22,7 @@ Git 文案类技能的统一规范：[`git-change-writing/README.zh-CN.md`](git-
   - 文件: [`rules/dom-a11y-style.md`](../skills/frontend/code-style/rules/dom-a11y-style.md)
   - 文件: [`rules/ts-style.md`](../skills/frontend/code-style/rules/ts-style.md)
   - 文件: [`rules/tsx-style.md`](../skills/frontend/code-style/rules/tsx-style.md)
+- **`placing-ui-feedback`** — [`skills/frontend/placing-ui-feedback`](../skills/frontend/placing-ui-feedback/SKILL.md)
 
 ### git-change-writing
 
