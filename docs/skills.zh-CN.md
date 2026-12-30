@@ -12,6 +12,14 @@ Git 文案类技能的统一规范：[`git-change-writing/README.zh-CN.md`](git-
 
 <!-- skills:start -->
 
+### build
+
+- **`makefile`** — [`skills/build/makefile`](../skills/build/makefile/SKILL.md)
+  - 文件: [`rules/install-and-uninstall.md`](../skills/build/makefile/rules/install-and-uninstall.md)
+  - 文件: [`rules/pitfalls.md`](../skills/build/makefile/rules/pitfalls.md)
+  - 文件: [`rules/recipes-and-shell.md`](../skills/build/makefile/rules/recipes-and-shell.md)
+  - 文件: [`rules/targets-and-variables.md`](../skills/build/makefile/rules/targets-and-variables.md)
+
 ### docs
 
 - **`readme-public-app`** — [`skills/docs/readme-public-app`](../skills/docs/readme-public-app/SKILL.md)
